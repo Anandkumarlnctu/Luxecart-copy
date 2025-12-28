@@ -1,0 +1,35 @@
+server:
+  port: 8086
+
+spring:
+  application:
+    name: admin-panel
+  datasource:
+<<<<<<< HEAD
+    url: jdbc:mysql://localhost:3306/ecom_product_db?createDatabaseIfNotExist=true&allowPublicKeyRetrieval=true&useSSL=false
+    username: root
+    password: Root123$
+    driver-class-name: com.mysql.cj.jdbc.Driver
+=======
+    url: jdbc:postgresql://dpg-d58l3sogjchc73a84sb0-a.singapore-postgres.render.com/ecom_product_db
+    username: ecom_product_db_user
+    password: C0Z3xjPifYrcmuuPkX2MZoV4yoo6QQVS
+    
+>>>>>>> aab6004522113c37c5d7dcecefb420ccebea6373
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  thymeleaf:
+    cache: false
+
+cloudinary:
+  cloud_name: devnbcjj7
+  api_key: 132218711218615
+  api_secret: 3NGBW4yRmLl8x-lICDGeTwHxoT8
+
+

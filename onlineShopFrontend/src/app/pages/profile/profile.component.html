@@ -1,0 +1,110 @@
+<div class="profile-container">
+    <div class="container">
+
+        <!-- Loading State -->
+        <div class="glass-panel loading-container" *ngIf="isLoading">
+            <div class="loader"></div>
+            <p>Loading your profile...</p>
+        </div>
+
+        <!-- Error State -->
+        <div class="glass-panel error-container" *ngIf="error">
+            <h3>⚠️ Unable to load profile</h3>
+            <p>{{ error }}</p>
+            <button (click)="loadProfile()" class="shop-btn"
+                style="background: #ff6b6b; color: white; border: none; margin-top: 1rem;">Retry</button>
+        </div>
+
+        <!-- Main Content -->
+        <div class="profile-layout" *ngIf="!isLoading && !error && user">
+
+            <!-- Left Sidebar -->
+            <aside class="profile-sidebar glass-panel">
+                <div class="avatar-wrapper">
+                    <div class="avatar-circle">
+                        {{ getInitials(user.name) }}
+                    </div>
+                </div>
+                <h2 class="user-name">{{ user.name }}</h2>
+                <p class="user-email">{{ user.email }}</p>
+
+                <div class="profile-menu">
+                    <button class="menu-item active">
+                        <span>👤</span> My Profile
+                    </button>
+                    <button class="menu-item">
+                        <span>📦</span> My Orders
+                    </button>
+                    <button class="menu-item">
+                        <span>⚙️</span> Settings
+                    </button>
+                    <button class="menu-item logout" (click)="onLogout()">
+                        <span>🚪</span> Logout
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Right Content Area -->
+            <main class="profile-main">
+                <div class="content-header animate-fade-up">
+                    <h2>Welcome back, {{ user.name.split(' ')[0] }}!</h2>
+                    <p class="join-date">Member since December 2025</p>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid animate-fade-up" style="animation-delay: 0.1s;">
+                    <div class="stat-card">
+                        <div class="stat-icon">🛍️</div>
+                        <div class="stat-content">
+                            <h3>0</h3>
+                            <p>Total Orders</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-content">
+                            <h3>4.8</h3>
+                            <p>Review Score</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Details Section -->
+                <div class="glass-panel animate-fade-up" style="animation-delay: 0.2s; margin-bottom: 2rem;">
+                    <div class="section-header">
+                        <h3>Personal Information</h3>
+                        <button class="shop-btn"
+                            style="padding: 0.5rem 1rem; font-size: 0.8rem; margin: 0;">Edit</button>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Full Name</span>
+                        <span class="value">{{ user.name }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Email Address</span>
+                        <span class="value">{{ user.email }}</span>
+                    </div>
+                    <div class="detail-row">
+                        <span class="label">Mobile Number</span>
+                        <span class="value">{{ user.mobileNumber || 'Not provided' }}</span>
+                    </div>
+                </div>
+
+                <!-- Recent Orders Section -->
+                <div class="glass-panel animate-fade-up" style="animation-delay: 0.3s;">
+                    <div class="section-header">
+                        <h3>Recent Orders</h3>
+                    </div>
+
+                    <div class="empty-state">
+                        <span class="empty-icon">📦</span>
+                        <h3>No orders yet</h3>
+                        <p>Looks like you haven't made any purchases yet.</p>
+                        <a routerLink="/products" class="shop-btn">Start Shopping</a>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+</div>

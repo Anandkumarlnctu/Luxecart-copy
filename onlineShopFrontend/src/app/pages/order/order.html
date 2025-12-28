@@ -1,0 +1,69 @@
+<div class="order-container glass-panel">
+
+  <h2>Confirm Your Order</h2>
+
+  <div *ngIf="items.length === 0">
+    <p>Your cart is empty.</p>
+  </div>
+
+  <form [formGroup]="orderForm" *ngIf="items.length > 0">
+
+    <div class="card">
+      <h2>Order Items ({{ items.length }})</h2>
+
+      <div class="order-item-list" formArrayName="items">
+        <div class="order-item-row" *ngFor="let item of items.controls; let i = index" [formGroupName]="i">
+
+          <!-- Product Image -->
+          <div class="item-img-container">
+            <img [src]="item.get('productImage')?.value" alt="Product" onerror="this.src='assets/placeholder.png'">
+          </div>
+
+          <!-- Product Details -->
+          <div class="item-details">
+            <div class="item-header">
+              <strong>{{ item.get('productName')?.value }}</strong>
+            </div>
+            <div class="item-meta">
+              Product ID: #{{ item.get('productId')?.value }}
+            </div>
+
+            <div class="item-price-qty">
+              <span>₹{{ item.get('price')?.value }}</span>
+              <span>×</span>
+              <span>{{ item.get('quantity')?.value }}</span>
+            </div>
+          </div>
+
+          <!-- Total & Remove -->
+          <div class="item-actions">
+            <div class="item-subtotal">
+              ₹{{ (item.get('price')?.value * item.get('quantity')?.value).toFixed(2) }}
+            </div>
+            <button type="button" class="remove-btn" (click)="removeItem(i)">
+              <i class="fas fa-trash"></i> Remove
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="order-summary card">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span>₹{{ getTotalAmount() }}</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total</span>
+        <span>₹{{ getTotalAmount() }}</span>
+      </div>
+
+      <button type="button" class="checkout-btn" [disabled]="loading" (click)="submit()">
+        {{ loading ? 'Processing...' : 'Pay Securely' }}
+      </button>
+    </div>
+
+  </form>
+
+</div>
